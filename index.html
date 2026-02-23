@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Login</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #141e30, #243b55);
+    }
+
+    .login-container {
+        background: rgba(0, 0, 0, 0.8);
+        padding: 40px;
+        border-radius: 10px;
+        width: 350px;
+        text-align: center;
+        color: white;
+        box-shadow: 0 0 20px #00f2ff;
+    }
+
+    .login-container h2 {
+        margin-bottom: 20px;
+        color: #00f2ff;
+    }
+
+    .input-group {
+        margin-bottom: 15px;
+        text-align: left;
+    }
+
+    .input-group label {
+        font-size: 14px;
+    }
+
+    .input-group input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border: none;
+        border-radius: 5px;
+        outline: none;
+    }
+
+    .show-password {
+        margin-top: 5px;
+        font-size: 12px;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 15px;
+        border: none;
+        border-radius: 5px;
+        background: #00f2ff;
+        color: black;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #00c3cc;
+    }
+
+    .error {
+        margin-top: 10px;
+        color: red;
+        font-size: 14px;
+    }
+
+    .success {
+        margin-top: 10px;
+        color: #00ff99;
+        font-size: 14px;
+    }
+</style>
+</head>
+<body>
+
+<div class="login-container">
+    <h2>🎮 Game Login</h2>
+
+    <div class="input-group">
+        <label>Username</label>
+        <input type="text" id="username" placeholder="Enter username">
+    </div>
+
+    <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter password">
+        <div class="show-password">
+            <input type="checkbox" onclick="togglePassword()"> Show Password
+        </div>
+    </div>
+
+    <button onclick="login()">Login</button>
+
+    <div id="message"></div>
+</div>
+
+<script>
+function togglePassword() {
+    const password = document.getElementById("password");
+    password.type = password.type === "password" ? "text" : "password";
+}
+
+function login() {
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("message");
+
+    // Example validation (Change as needed)
+    if (username === "player1" && password === "12345") {
+        message.innerHTML = "<div class='success'>Login Successful! 🎉</div>";
+    } else {
+        message.innerHTML = "<div class='error'>Invalid Username or Password!</div>";
+    }
+}
+</script>
+
+</body>
+</html>
